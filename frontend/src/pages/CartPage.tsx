@@ -7,7 +7,7 @@ import { useCart } from '../state/useCart'
 import './CartPage.css'
 
 export const CartPage = () => {
-  const { lines, subtotal } = useCart()
+  const { lines, subtotal, status } = useCart()
 
   return (
     <>
@@ -18,7 +18,11 @@ export const CartPage = () => {
         imageAlt="Zeytinyağı dökülürken (yer tutucu görsel)"
       />
       <Container>
-        {lines.length === 0 ? (
+        {status === 'loading' ? (
+          <p className="cart-page__loading" role="status">
+            Sepetiniz yükleniyor…
+          </p>
+        ) : lines.length === 0 ? (
           <EmptyCart />
         ) : (
           <section aria-label="Sepet içeriği" className="cart-page__content">

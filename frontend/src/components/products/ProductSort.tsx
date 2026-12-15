@@ -1,4 +1,4 @@
-import { sortOptions } from '../../data/products'
+import { sortOptions } from '../../data/catalogOptions'
 import type { SortOption } from '../../types/product'
 import './ProductSort.css'
 

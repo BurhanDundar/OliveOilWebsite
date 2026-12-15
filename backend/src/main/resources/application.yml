@@ -1,0 +1,39 @@
+spring:
+  application:
+    name: zeytinova-backend
+  config:
+    # Yerel geliştirmede backend/.env dosyasını okur (commit edilmez). Dosya yoksa ortam değişkenleri kullanılır.
+    import: optional:file:.env[.properties]
+  datasource:
+    url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:zeytinova}
+    username: ${DB_USER:zeytinova}
+    password: ${DB_PASSWORD}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: validate   # Şemayı yalnızca Flyway yönetir
+  flyway:
+    enabled: true
+
+server:
+  # Reverse proxy (nginx, Vercel rewrite, yük dengeleyici) arkasında 'native' yapın: gerçek istemci IP'si
+  # (rate limit için) ve https bilgisi X-Forwarded-* başlıklarından okunur. Doğrudan internete açıksa 'none' kalsın.
+  forward-headers-strategy: ${FORWARD_HEADERS_STRATEGY:none}
+  error:
+    include-message: never
+    include-stacktrace: never
+    include-binding-errors: never
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health
+
+app:
+  security:
+    jwt-secret: ${JWT_SECRET}                 # en az 32 karakter; yalnızca ortam değişkeninden
+    cookie-secure: ${COOKIE_SECURE:true}      # yerel http geliştirmede .env içinde false
+    cookie-same-site: ${COOKIE_SAME_SITE:Lax}
+    allowed-origins: ${ALLOWED_ORIGINS:http://localhost:5173}
+    auth-requests-per-minute: ${AUTH_REQUESTS_PER_MINUTE:10}

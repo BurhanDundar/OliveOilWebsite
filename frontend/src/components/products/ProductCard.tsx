@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { getCategoryLabel } from '../../data/products'
+import { getCategoryLabel } from '../../data/catalogOptions'
 import { useAddToCart } from '../../state/useAddToCart'
 import type { Product } from '../../types/product'
 import { formatPrice } from '../../utils/formatPrice'

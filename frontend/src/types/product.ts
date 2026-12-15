@@ -15,6 +15,6 @@ export interface Product {
   shortDescription: string
   highlights: string[]
   featured: boolean
-  /** "En Yeniler" sıralaması için ISO tarih. */
-  addedAt: string
+  /** "En Yeniler" sıralaması için ISO tarih-saat. */
+  createdAt: string
 }

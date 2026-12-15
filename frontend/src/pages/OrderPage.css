@@ -1,0 +1,13 @@
+.order-page {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  padding-block: var(--space-7);
+  text-align: center;
+  color: var(--color-muted);
+}
+
+.order-page h1 {
+  color: var(--color-text);
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}

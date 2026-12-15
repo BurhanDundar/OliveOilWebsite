@@ -1,0 +1,11 @@
+{
+  "name": "zeytinova-e2e",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node guest-shopping.mjs && node auth-and-cart.mjs && node checkout.mjs"
+  },
+  "dependencies": {
+    "playwright-core": "^1.59.0"
+  }
+}

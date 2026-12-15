@@ -1,0 +1,21 @@
+.checkout-page {
+  padding-block: var(--space-6);
+}
+
+.checkout-page__status {
+  padding-block: var(--space-8);
+  color: var(--color-muted);
+  text-align: center;
+}
+
+.checkout-page__content {
+  display: grid;
+  gap: var(--space-6);
+}
+
+@media (min-width: 900px) {
+  .checkout-page__content {
+    grid-template-columns: 1fr 380px;
+    align-items: start;
+  }
+}

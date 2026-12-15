@@ -28,3 +28,7 @@
 .toast__link:focus-visible {
   outline-color: var(--color-surface);
 }
+
+.toast--error {
+  background: var(--color-error);
+}

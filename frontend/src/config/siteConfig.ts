@@ -51,10 +51,8 @@ export const trustItems: TrustItem[] = [
 export const placeholderPages = [
   { path: '/blog', title: 'Blog', description: 'Yazılarımız çok yakında burada olacak.' },
   { path: '/iletisim', title: 'İletişim', description: 'İletişim bilgilerimiz çok yakında burada olacak.' },
-  { path: '/hesabim', title: 'Hesabım', description: 'Üyelik ve giriş özelliği henüz aktif değil.' },
   { path: '/sss', title: 'Sık Sorulan Sorular', description: 'Bu içerik hazırlanıyor.' },
   { path: '/teslimat', title: 'Teslimat', description: 'Teslimat bilgileri hazırlanıyor.' },
   { path: '/iade-degisim', title: 'İade ve Değişim', description: 'İade ve değişim koşulları hazırlanıyor.' },
   { path: '/gizlilik', title: 'Gizlilik Politikası', description: 'Gizlilik politikası hazırlanıyor.' },
-  { path: '/checkout', title: 'Ödeme', description: 'Ödeme altyapısı henüz entegre edilmedi. Sepetiniz kaydedildi.' },
 ]

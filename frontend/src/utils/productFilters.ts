@@ -14,7 +14,7 @@ const sorters: Record<SortOption, (a: Product, b: Product) => number> = {
   recommended: () => 0,
   'price-asc': (a, b) => a.price - b.price,
   'price-desc': (a, b) => b.price - a.price,
-  newest: (a, b) => b.addedAt.localeCompare(a.addedAt),
+  newest: (a, b) => b.createdAt.localeCompare(a.createdAt),
 }
 
 export const filterAndSortProducts = (products: Product[], filters: ProductFilterState): Product[] =>

@@ -1,0 +1,10 @@
+.auth-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.auth-form__error {
+  min-height: 1.25em;
+  color: var(--color-error);
+  font-size: 0.875rem;
+}

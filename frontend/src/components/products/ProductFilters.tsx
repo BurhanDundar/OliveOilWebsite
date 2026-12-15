@@ -1,5 +1,6 @@
 import { useState } from 'react'
-import { categories, products, volumes } from '../../data/products'
+import { categories, volumes } from '../../data/catalogOptions'
+import { useProducts } from '../../state/useProducts'
 import type { CategoryId, Volume } from '../../types/product'
 import { Button } from '../ui/Button'
 import { FilterGroup } from './FilterGroup'
@@ -24,6 +25,7 @@ export const ProductFilters = ({
   onReset,
 }: ProductFiltersProps) => {
   const [isOpen, setIsOpen] = useState(false)
+  const { products } = useProducts()
 
   return (
     <aside className="product-filters" aria-label="Filtreler">

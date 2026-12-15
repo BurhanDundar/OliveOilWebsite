@@ -1,0 +1,25 @@
+.address-form {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.address-form h2 {
+  font-size: 1.5rem;
+}
+
+.address-form__row {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.address-form__error {
+  min-height: 1.25em;
+  color: var(--color-error);
+  font-size: 0.875rem;
+}
+
+@media (min-width: 600px) {
+  .address-form__row {
+    grid-template-columns: 1fr 1fr;
+  }
+}

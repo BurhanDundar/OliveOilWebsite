@@ -1,0 +1,38 @@
+.account-page {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-5);
+  padding-block: var(--space-7);
+  text-align: center;
+}
+
+.account-page h1 {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.account-page__details {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.account-page__details dt {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}
+
+.account-page__details dd {
+  font-size: 1.125rem;
+}
+
+.account-page__orders {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-3);
+  width: 100%;
+  color: var(--color-muted);
+}
+
+.account-page__orders h2 {
+  color: var(--color-text);
+  font-size: 1.5rem;
+}
