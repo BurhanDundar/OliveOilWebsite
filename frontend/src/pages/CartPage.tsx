@@ -27,7 +27,7 @@ export const CartPage = () => {
         ) : (
           <section aria-label="Sepet içeriği" className="cart-page__content">
             <CartList lines={lines} />
-            <CartSummary subtotal={subtotal} />
+            <CartSummary subtotal={subtotal} canCheckout={lines.every((line) => line.available)} />
           </section>
         )}
       </Container>

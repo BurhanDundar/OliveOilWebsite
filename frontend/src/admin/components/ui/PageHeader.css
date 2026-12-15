@@ -1,0 +1,22 @@
+.admin-page-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--space-3);
+  margin-bottom: var(--space-5);
+}
+
+.admin-page-header h1 {
+  font-size: clamp(1.75rem, 3vw, 2.25rem);
+}
+
+.admin-page-header p {
+  color: var(--color-muted);
+}
+
+.admin-page-header__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
+}

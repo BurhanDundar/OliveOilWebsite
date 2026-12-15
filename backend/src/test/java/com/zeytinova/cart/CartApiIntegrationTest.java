@@ -18,6 +18,7 @@ import org.springframework.boot.test.context.SpringBootTest;
 import org.springframework.boot.webmvc.test.autoconfigure.AutoConfigureMockMvc;
 import org.springframework.context.annotation.Import;
 import org.springframework.http.MediaType;
+import org.springframework.jdbc.core.JdbcTemplate;
 import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.ResultActions;
 
@@ -33,6 +34,8 @@ class CartApiIntegrationTest {
     private MockMvc mockMvc;
     @Autowired
     private TestUsers users;
+    @Autowired
+    private JdbcTemplate jdbc;
 
     @Test
     void cartRequiresLogin() throws Exception {
@@ -67,12 +70,25 @@ class CartApiIntegrationTest {
 
     @Test
     void quantityIsCappedAtMaximum() throws Exception {
+        setStock(NATUREL_750, 1000);
         Cookie session = users.newSession();
         add(session, NATUREL_750, 90).andExpect(status().isOk());
 
         add(session, NATUREL_750, 50)
                 .andExpect(status().isOk())
                 .andExpect(jsonPath("$.items[0].quantity").value(99));
+    }
+
+    @Test
+    void cannotAddMoreThanAvailableStock() throws Exception {
+        setStock(ORGANIK_5L, 2);
+        Cookie session = users.newSession();
+
+        add(session, ORGANIK_5L, 2).andExpect(status().isOk())
+                .andExpect(jsonPath("$.items[0].availableQuantity").value(2));
+        add(session, ORGANIK_5L, 1).andExpect(status().isConflict());
+
+        setStock(ORGANIK_5L, 100);
     }
 
     @Test
@@ -131,6 +147,10 @@ class CartApiIntegrationTest {
     void malformedProductIdReturns400() throws Exception {
         mockMvc.perform(delete("/api/v1/cart/items/not-a-uuid").with(csrf()).cookie(users.newSession()))
                 .andExpect(status().isBadRequest());
+    }
+
+    private void setStock(String productId, int quantity) {
+        jdbc.update("UPDATE products SET stock_quantity = ? WHERE id = ?::uuid", quantity, productId);
     }
 
     private ResultActions add(Cookie session, String productId, int quantity) throws Exception {

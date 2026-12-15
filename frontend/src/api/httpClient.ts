@@ -8,7 +8,7 @@ const SESSION_EXPIRED_MESSAGE = 'Oturumunuzun süresi doldu. Lütfen tekrar giri
 const NETWORK_ERROR_MESSAGE = 'Sunucuya ulaşılamadı. Lütfen bağlantınızı kontrol edip tekrar deneyin.'
 
 interface RequestOptions {
-  method?: 'GET' | 'POST' | 'PATCH' | 'DELETE'
+  method?: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE'
   body?: unknown
 }
 
@@ -34,7 +34,8 @@ const getCsrfToken = async () => {
 
 const send = async (path: string, { method = 'GET', body }: RequestOptions): Promise<Response> => {
   const headers: Record<string, string> = {}
-  if (body !== undefined) headers['Content-Type'] = 'application/json'
+  const isFormData = body instanceof FormData // dosya yüklemede tarayıcı sınır (boundary) ile Content-Type'ı kendisi ekler
+  if (body !== undefined && !isFormData) headers['Content-Type'] = 'application/json'
   if (method !== 'GET') {
     const token = await getCsrfToken()
     if (token) headers[CSRF_HEADER] = token
@@ -45,7 +46,7 @@ const send = async (path: string, { method = 'GET', body }: RequestOptions): Pro
       method,
       headers,
       credentials: 'include',
-      body: body === undefined ? undefined : JSON.stringify(body),
+      body: body === undefined || isFormData ? (body as FormData | undefined) : JSON.stringify(body),
     })
   } catch {
     throw new ApiError(0, NETWORK_ERROR_MESSAGE)

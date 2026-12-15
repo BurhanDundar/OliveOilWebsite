@@ -11,6 +11,9 @@ export interface CartLine {
   product: Product
   quantity: number
   lineTotal: number
+  /** Yalnızca sunucu sepetinde bilinir; misafir sepetinde stok denetlenmez (sunucu taşırken denetler). */
+  availableQuantity?: number
+  available: boolean
 }
 
 export const MIN_QUANTITY = 1

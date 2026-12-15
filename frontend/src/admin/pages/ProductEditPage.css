@@ -1,0 +1,17 @@
+.product-edit {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.product-edit__side {
+  display: grid;
+  align-content: start;
+  gap: var(--space-4);
+}
+
+@media (min-width: 1100px) {
+  .product-edit:has(.product-edit__side) {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    align-items: start;
+  }
+}

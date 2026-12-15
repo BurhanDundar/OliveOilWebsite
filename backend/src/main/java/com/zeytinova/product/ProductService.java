@@ -26,9 +26,15 @@ public class ProductService {
     }
 
     public ProductResponse getBySlug(String slug) {
-        return productRepository.findBySlug(slug)
+        return productRepository.findBySlugAndStatus(slug, ProductStatus.ACTIVE)
                 .map(ProductResponse::from)
                 .orElseThrow(() -> new ProductNotFoundException(slug));
+    }
+
+    /** Sepete eklenebilir ürün: yayında olmayan ürün "bulunamadı" gibi davranır. */
+    public Product requirePurchasable(UUID id) {
+        return productRepository.findById(id).filter(Product::isActive)
+                .orElseThrow(() -> new ProductNotFoundException(id.toString()));
     }
 
     /** Diğer feature'ların (sepet, sipariş) kullanımı için: ürün yoksa 404. */

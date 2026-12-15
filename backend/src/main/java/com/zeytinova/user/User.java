@@ -33,6 +33,9 @@ public class User {
     @Column(nullable = false)
     private Role role;
 
+    @Column(nullable = false)
+    private boolean enabled = true;
+
     @Column(name = "failed_login_attempts", nullable = false)
     private int failedLoginAttempts;
 
@@ -58,6 +61,25 @@ public class User {
         return user;
     }
 
+    /** Yönetici hesabı: yalnızca sunucu tarafı başlatma (bootstrap) tarafından oluşturulur, herkese açık uç nokta yoktur. */
+    public static User createAdmin(String email, String fullName, String passwordHash, Instant now) {
+        User user = register(email, fullName, passwordHash, now);
+        user.role = Role.ADMIN;
+        return user;
+    }
+
+    public void changeRole(Role newRole) {
+        this.role = newRole;
+    }
+
+    public void enable() {
+        this.enabled = true;
+    }
+
+    public void disable() {
+        this.enabled = false;
+    }
+
     public boolean isLocked(Instant now) {
         return lockedUntil != null && lockedUntil.isAfter(now);
     }
@@ -81,4 +103,7 @@ public class User {
     public String getPasswordHash() { return passwordHash; }
     public String getFullName() { return fullName; }
     public Role getRole() { return role; }
+    public boolean isEnabled() { return enabled; }
+    public Instant getLockedUntil() { return lockedUntil; }
+    public Instant getCreatedAt() { return createdAt; }
 }

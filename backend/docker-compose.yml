@@ -15,5 +15,20 @@ services:
       timeout: 3s
       retries: 10
 
+  # Yerel görsel depolama (S3 uyumlu, MinIO'nun resmi imajı artık yayımlanmadığı için RustFS).
+  # Üretimde gerçek bulut depolama (S3, R2, Spaces...) kullanılır; uygulama yalnızca S3 API'sine bağlıdır.
+  storage:
+    image: rustfs/rustfs:latest
+    environment:
+      RUSTFS_ACCESS_KEY: ${STORAGE_ACCESS_KEY:?STORAGE_ACCESS_KEY .env dosyasında tanımlı olmalı}
+      RUSTFS_SECRET_KEY: ${STORAGE_SECRET_KEY:?STORAGE_SECRET_KEY .env dosyasında tanımlı olmalı}
+      RUSTFS_CONSOLE_ENABLE: "true"
+    ports:
+      - "127.0.0.1:9000:9000"   # S3 API (görseller buradan okunur)
+      - "127.0.0.1:9001:9001"   # Yönetim konsolu
+    volumes:
+      - storage-data:/data
+
 volumes:
   postgres-data:
+  storage-data:

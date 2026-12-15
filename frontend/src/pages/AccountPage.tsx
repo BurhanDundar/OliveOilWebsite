@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { Navigate } from 'react-router-dom'
 import * as orderApi from '../api/orderApi'
 import { OrderList } from '../components/orders/OrderList'
-import { Button } from '../components/ui/Button'
+import { Button, ButtonLink } from '../components/ui/Button'
 import { Container } from '../components/ui/Container'
 import { useAuth } from '../state/useAuth'
 import type { Order } from '../types/order'
@@ -50,6 +50,11 @@ export const AccountPage = () => {
         {orders?.length === 0 && <p>Henüz siparişiniz yok.</p>}
         {orders && orders.length > 0 && <OrderList orders={orders} />}
       </section>
+      {user.role === 'ADMIN' && (
+        <ButtonLink to="/admin" icon="arrow">
+          Yönetim Paneli
+        </ButtonLink>
+      )}
       <Button variant="outline" onClick={logout}>
         Çıkış Yap
       </Button>

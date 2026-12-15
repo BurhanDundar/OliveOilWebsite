@@ -37,6 +37,11 @@ class OrderController {
         return orderService.listOrders(userId);
     }
 
+    @PostMapping("/{orderId}/cancel")
+    OrderResponse cancel(@CurrentUserId UUID userId, @PathVariable UUID orderId) {
+        return orderService.cancelOwnOrder(userId, orderId);
+    }
+
     @GetMapping("/{orderId}")
     OrderResponse get(@CurrentUserId UUID userId, @PathVariable UUID orderId) {
         return orderService.getOrder(userId, orderId);

@@ -1,0 +1,17 @@
+.order-status-form {
+  display: grid;
+  gap: var(--space-3);
+}
+
+.order-status-form .button {
+  justify-self: start;
+}
+
+.order-status-form__hint {
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.order-status-form__error {
+  color: var(--color-error);
+}

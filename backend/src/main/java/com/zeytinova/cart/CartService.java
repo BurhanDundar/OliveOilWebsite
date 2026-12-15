@@ -1,6 +1,7 @@
 package com.zeytinova.cart;
 
 import com.zeytinova.cart.dto.CartResponse;
+import com.zeytinova.product.InsufficientStockException;
 import com.zeytinova.product.Product;
 import com.zeytinova.product.ProductService;
 import java.time.Clock;
@@ -33,13 +34,16 @@ public class CartService {
     }
 
     public CartResponse addItem(UUID userId, UUID productId, int quantity) {
-        productService.requireById(productId);
+        Product product = productService.requirePurchasable(productId);
+        int wanted = cartItems.findQuantity(userId, productId).orElse(0) + quantity;
+        ensureInStock(product, wanted);
         cartItems.addOrIncrease(UUID.randomUUID(), userId, productId, quantity, clock.instant(),
                 CartItem.MAX_QUANTITY);
         return getCart(userId);
     }
 
     public CartResponse setQuantity(UUID userId, UUID productId, int quantity) {
+        ensureInStock(productService.requireById(productId), quantity);
         if (cartItems.updateQuantity(userId, productId, quantity) == 0) {
             throw new CartItemNotFoundException();
         }
@@ -60,6 +64,13 @@ public class CartService {
         List<CartLine> lines = toLines(cartItems.findAllForUpdate(userId));
         cartItems.deleteAllByUser(userId);
         return lines;
+    }
+
+    /** Sepette fazla ürün biriktirilmesini engeller; kesin kontrol siparişte, stok düşülürken yapılır. */
+    private void ensureInStock(Product product, int wantedQuantity) {
+        if (wantedQuantity > product.getStockQuantity()) {
+            throw new InsufficientStockException(product.getName(), product.getStockQuantity());
+        }
     }
 
     private List<CartLine> toLines(List<CartItem> items) {

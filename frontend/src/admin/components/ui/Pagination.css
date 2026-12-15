@@ -1,0 +1,15 @@
+.admin-pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  color: var(--color-muted);
+  font-size: 0.875rem;
+}
+
+.admin-pagination div {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}

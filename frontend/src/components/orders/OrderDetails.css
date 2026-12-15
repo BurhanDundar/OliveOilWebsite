@@ -45,3 +45,7 @@
   display: block;
   margin-bottom: var(--space-1);
 }
+
+.order-details__tracking {
+  margin-bottom: var(--space-3);
+}

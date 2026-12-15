@@ -46,13 +46,26 @@ export const CartProvider = ({ children }: { children: ReactNode }) => {
   }, [user, takeAll, addToServer, load, showToast])
 
   const productsById = new Map<string, Product>(products.map((product) => [product.id, product]))
-  const toLine = (productId: string, quantity: number, lineTotal?: number): CartLine[] => {
+  const toLine = (
+    productId: string,
+    quantity: number,
+    stock?: { lineTotal: number; availableQuantity: number; available: boolean },
+  ): CartLine[] => {
     const product = productsById.get(productId)
-    return product ? [{ product, quantity, lineTotal: lineTotal ?? product.price * quantity }] : []
+    if (!product) return []
+    return [
+      {
+        product,
+        quantity,
+        lineTotal: stock?.lineTotal ?? product.price * quantity,
+        availableQuantity: stock?.availableQuantity,
+        available: stock?.available ?? product.inStock,
+      },
+    ]
   }
 
   const lines: CartLine[] = user
-    ? (server.cart?.items.flatMap((item) => toLine(item.productId, item.quantity, item.lineTotal)) ?? [])
+    ? (server.cart?.items.flatMap((item) => toLine(item.productId, item.quantity, item)) ?? [])
     : guest.entries.flatMap((entry) => toLine(entry.productId, entry.quantity))
 
   const run = async (onGuest: () => void, onServer: () => Promise<void>) => {

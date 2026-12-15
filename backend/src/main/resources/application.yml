@@ -8,6 +8,10 @@ spring:
     url: jdbc:postgresql://${DB_HOST:localhost}:${DB_PORT:5432}/${DB_NAME:zeytinova}
     username: ${DB_USER:zeytinova}
     password: ${DB_PASSWORD}
+  servlet:
+    multipart:
+      max-file-size: 5MB      # görsel yükleme sınırı
+      max-request-size: 6MB
   jpa:
     open-in-view: false
     hibernate:
@@ -31,6 +35,32 @@ management:
         include: health
 
 app:
+  payment:
+    # none (ödeme kapalı) | fake (yalnızca yerel geliştirme; COOKIE_SECURE=true iken açılmaz) | iyzico
+    provider: ${PAYMENT_PROVIDER:none}
+    callback-url: ${PAYMENT_CALLBACK_URL:}    # sağlayıcının tarayıcıyı POST ile döndüğü adres: <api>/api/v1/payments/callback
+    frontend-url: ${PAYMENT_FRONTEND_URL:}    # ödeme sonrası dönülecek frontend adresi
+    iyzico:
+      api-key: ${IYZICO_API_KEY:}
+      secret-key: ${IYZICO_SECRET_KEY:}
+      base-url: ${IYZICO_BASE_URL:https://sandbox-api.iyzipay.com}
+      identity-number: ${IYZICO_IDENTITY_NUMBER:11111111111}
+  orders:
+    unpaid-expiry: ${UNPAID_ORDER_EXPIRY:PT24H}   # ödenmeyen sipariş bu süre sonunda iptal edilip stok iade edilir
+  storage:
+    # Görsel depolama (S3 uyumlu). bucket boşsa görsel yükleme devre dışıdır.
+    bucket: ${STORAGE_BUCKET:}
+    region: ${STORAGE_REGION:us-east-1}
+    endpoint: ${STORAGE_ENDPOINT:}              # AWS S3'te boş; R2/MinIO'da dolu
+    access-key: ${STORAGE_ACCESS_KEY:}
+    secret-key: ${STORAGE_SECRET_KEY:}
+    public-base-url: ${STORAGE_PUBLIC_BASE_URL:}   # örn. https://cdn.alanadiniz.com
+    path-style-access: ${STORAGE_PATH_STYLE:false}  # MinIO'da true
+    create-bucket-if-missing: ${STORAGE_CREATE_BUCKET:false}  # yalnızca yerelde true
+  admin:
+    # Sistemde hiç yönetici yokken ilk yöneticiyi oluşturur/yükseltir. Boş bırakılırsa devre dışıdır.
+    email: ${ADMIN_EMAIL:}
+    password: ${ADMIN_PASSWORD:}
   security:
     jwt-secret: ${JWT_SECRET}                 # en az 32 karakter; yalnızca ortam değişkeninden
     cookie-secure: ${COOKIE_SECURE:true}      # yerel http geliştirmede .env içinde false

@@ -1,0 +1,27 @@
+.product-table__name {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  text-decoration: none !important;
+}
+
+.product-table__name img,
+.product-table__placeholder {
+  width: 40px;
+  height: 40px;
+  flex: none;
+  border-radius: var(--radius-sm);
+  background: var(--color-ivory);
+  object-fit: cover;
+}
+
+.product-table__name small {
+  display: block;
+  color: var(--color-muted);
+}
+
+.product-table__old-price {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}

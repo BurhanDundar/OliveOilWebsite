@@ -1,4 +1,5 @@
 import { useParams } from 'react-router-dom'
+import { ProductGallery } from '../components/products/ProductGallery'
 import { ProductInfo } from '../components/products/ProductInfo'
 import { ProductTabs } from '../components/products/ProductTabs'
 import { Container } from '../components/ui/Container'
@@ -16,13 +17,7 @@ const ProductDetail = ({ slug }: { slug: string }) => {
   return (
     <>
       <div className="product-detail__main">
-        <img
-          className="product-detail__image"
-          src={product.image}
-          alt={product.imageAlt}
-          width={640}
-          height={800}
-        />
+        <ProductGallery key={product.id} product={product} />
         <ProductInfo product={product} />
       </div>
       <ProductTabs product={product} />

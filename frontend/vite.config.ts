@@ -6,6 +6,6 @@ export default defineConfig({
   plugins: [react()],
   server: {
     // Geliştirmede /api istekleri backend'e yönlenir; tarayıcı için aynı origin kalır (çerezler first-party).
-    proxy: { '/api': 'http://localhost:8080' },
+    proxy: { '/api': process.env.API_PROXY_TARGET ?? 'http://localhost:8080' },
   },
 })

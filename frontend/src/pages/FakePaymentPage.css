@@ -1,0 +1,19 @@
+.fake-payment {
+  display: grid;
+  justify-items: center;
+  gap: var(--space-4);
+  padding-block: var(--space-7);
+  text-align: center;
+}
+
+.fake-payment p {
+  max-width: 48ch;
+  color: var(--color-muted);
+}
+
+.fake-payment__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}

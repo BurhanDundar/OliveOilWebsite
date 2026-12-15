@@ -1,0 +1,54 @@
+/* Yönetim ekranlarının ortak tablo ve boş durum stilleri. Tablo bileşenleri bu dosyayı AdminApp üzerinden alır. */
+.admin-table-wrap {
+  overflow-x: auto;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-md);
+  background: var(--color-surface);
+}
+
+.admin-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9375rem;
+}
+
+.admin-table th,
+.admin-table td {
+  padding: var(--space-3);
+  border-bottom: 1px solid var(--color-border);
+  text-align: left;
+  vertical-align: middle;
+}
+
+.admin-table th {
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.admin-table tbody tr:last-child td {
+  border-bottom: 0;
+}
+
+.admin-table__number {
+  text-align: right !important;
+  white-space: nowrap;
+}
+
+.admin-table a {
+  color: var(--color-forest);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.admin-empty {
+  padding: var(--space-4);
+  color: var(--color-muted);
+}
+
+.admin-table__sub {
+  display: block;
+  color: var(--color-muted);
+  font-size: 0.8125rem;
+}

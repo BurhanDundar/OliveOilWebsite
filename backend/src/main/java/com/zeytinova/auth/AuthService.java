@@ -67,6 +67,9 @@ public class AuthService {
             user.recordFailedLogin(now);
             throw new InvalidCredentialsException();
         }
+        if (!user.isEnabled()) { // parola doğru olsa da devre dışı hesap, diğer hatalarla aynı cevabı alır
+            throw new InvalidCredentialsException();
+        }
         user.recordSuccessfulLogin();
         return startSessionFor(user);
     }
@@ -75,6 +78,9 @@ public class AuthService {
     public AuthResult refresh(String rawRefreshToken) {
         RefreshTokenService.Rotation rotation = refreshTokenService.rotate(rawRefreshToken);
         User user = userRepository.findById(rotation.userId()).orElseThrow(InvalidRefreshTokenException::new);
+        if (!user.isEnabled()) {
+            throw new InvalidRefreshTokenException();
+        }
         return new AuthResult(UserResponse.from(user),
                 new AuthTokens(accessTokenService.issueFor(user), rotation.newRawToken()));
     }
@@ -86,6 +92,7 @@ public class AuthService {
     @Transactional(readOnly = true)
     public UserResponse currentUser(UUID userId) {
         return userRepository.findById(userId)
+                .filter(User::isEnabled)
                 .map(UserResponse::from)
                 .orElseThrow(InvalidCredentialsException::new);
     }

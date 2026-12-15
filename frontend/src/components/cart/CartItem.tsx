@@ -2,13 +2,14 @@ import { Link } from 'react-router-dom'
 import { useCart } from '../../state/useCart'
 import type { CartLine } from '../../state/cartTypes'
 import { formatPrice } from '../../utils/formatPrice'
+import { PriceTag } from '../products/PriceTag'
 import { QuantitySelector } from '../products/QuantitySelector'
 import { Icon } from '../ui/Icon'
 import './CartItem.css'
 
 export const CartItem = ({ line }: { line: CartLine }) => {
   const { setQuantity, removeItem } = useCart()
-  const { product, quantity, lineTotal } = line
+  const { product, quantity, lineTotal, available, availableQuantity } = line
   const fullName = `${product.name} ${product.volume}`
 
   return (
@@ -18,15 +19,21 @@ export const CartItem = ({ line }: { line: CartLine }) => {
         <span>
           <span className="cart-item__name">{product.name}</span>
           <span className="cart-item__volume">{product.volume}</span>
+          {!available && (
+            <span className="cart-item__warning" role="alert">
+              {availableQuantity ? `Stokta yalnızca ${availableQuantity} adet var.` : 'Bu ürün şu an satışta değil.'}
+            </span>
+          )}
         </span>
       </Link>
       <p className="cart-item__cell cart-item__price" data-label="Fiyat">
-        {formatPrice(product.price)}
+        <PriceTag product={product} />
       </p>
       <div className="cart-item__cell" data-label="Adet">
         <QuantitySelector
           value={quantity}
           label={`${fullName} adedi`}
+          max={availableQuantity}
           onChange={(next) => setQuantity(product.id, next)}
         />
       </div>

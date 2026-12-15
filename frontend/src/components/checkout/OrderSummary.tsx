@@ -19,6 +19,6 @@ export const OrderSummary = ({ lines, total }: { lines: CartLine[]; total: numbe
       <span>Toplam</span>
       <span>{formatPrice(total)}</span>
     </p>
-    <p className="order-summary__note">Ödeme altyapısı henüz aktif değil; siparişiniz “ödeme bekleniyor” olarak kaydedilir.</p>
+    <p className="order-summary__note">Siparişi oluşturduktan sonra güvenli ödeme sayfasına yönlendirilirsiniz.</p>
   </aside>
 )

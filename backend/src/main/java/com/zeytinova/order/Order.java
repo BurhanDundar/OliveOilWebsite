@@ -1,6 +1,7 @@
 package com.zeytinova.order;
 
 import com.zeytinova.cart.CartLine;
+import com.zeytinova.common.error.BadRequestException;
 import jakarta.persistence.CascadeType;
 import jakarta.persistence.Column;
 import jakarta.persistence.Embedded;
@@ -41,6 +42,20 @@ public class Order {
     @Column(name = "created_at", nullable = false)
     private Instant createdAt;
 
+    @Column(name = "updated_at", nullable = false)
+    private Instant updatedAt;
+
+    @Column(name = "tracking_number")
+    private String trackingNumber;
+
+    @Column(name = "admin_note")
+    private String adminNote;
+
+    @OneToMany(mappedBy = "order", cascade = CascadeType.ALL)
+    @OrderBy("createdAt ASC")
+    @BatchSize(size = 50)
+    private List<OrderStatusHistory> history = new ArrayList<>();
+
     @OneToMany(mappedBy = "order", cascade = CascadeType.ALL, orphanRemoval = true)
     @OrderBy("productName ASC")
     @BatchSize(size = 50)
@@ -58,12 +73,40 @@ public class Order {
         order.status = OrderStatus.PENDING_PAYMENT;
         order.shippingAddress = shippingAddress;
         order.createdAt = now;
+        order.updatedAt = now;
+        order.history.add(new OrderStatusHistory(order, null, OrderStatus.PENDING_PAYMENT, "Sipariş oluşturuldu", userId, now));
         lines.forEach(line -> order.items.add(OrderItem.snapshotOf(line, order)));
         order.total = order.items.stream().map(OrderItem::lineTotal).reduce(BigDecimal.ZERO, BigDecimal::add);
         return order;
     }
 
+    /** Geçişin geçerliliğini kontrol eder, durumu değiştirir ve geçmişe yazar. Stok iadesi çağıranın sorumluluğudur. */
+    void changeStatus(OrderStatus target, String tracking, String note, UUID actorId, Instant now) {
+        if (!status.canMoveTo(target)) {
+            throw new InvalidOrderTransitionException(status, target);
+        }
+        if (target == OrderStatus.SHIPPED) {
+            if (tracking == null || tracking.isBlank()) {
+                throw new BadRequestException("Kargoya verilen sipariş için takip numarası zorunludur.");
+            }
+            trackingNumber = tracking.strip();
+        }
+        history.add(new OrderStatusHistory(this, status, target, note, actorId, now));
+        status = target;
+        updatedAt = now;
+    }
+
+    void changeAdminNote(String note, Instant now) {
+        adminNote = note == null || note.isBlank() ? null : note.strip();
+        updatedAt = now;
+    }
+
     public UUID getId() { return id; }
+    public UUID getUserId() { return userId; }
+    public Instant getUpdatedAt() { return updatedAt; }
+    public String getTrackingNumber() { return trackingNumber; }
+    public String getAdminNote() { return adminNote; }
+    public List<OrderStatusHistory> getHistory() { return List.copyOf(history); }
     public OrderStatus getStatus() { return status; }
     public BigDecimal getTotal() { return total; }
     public ShippingAddress getShippingAddress() { return shippingAddress; }

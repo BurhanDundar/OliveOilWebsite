@@ -12,6 +12,7 @@ public record OrderResponse(
         BigDecimal total,
         ShippingAddressRequest shippingAddress,
         List<OrderItemResponse> items,
+        String trackingNumber,
         Instant createdAt) {
 
     public static OrderResponse from(Order order) {
@@ -23,6 +24,7 @@ public record OrderResponse(
                 new ShippingAddressRequest(address.getFullName(), address.getPhone(), address.getCity(),
                         address.getDistrict(), address.getAddressLine(), address.getPostalCode()),
                 order.getItems().stream().map(OrderItemResponse::from).toList(),
+                order.getTrackingNumber(),
                 order.getCreatedAt());
     }
 }

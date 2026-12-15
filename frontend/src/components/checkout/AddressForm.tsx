@@ -72,7 +72,7 @@ export const AddressForm = ({ initialFullName, onSubmit }: AddressFormProps) => 
         {formError}
       </p>
       <Button type="submit" disabled={isSubmitting}>
-        {isSubmitting ? 'Sipariş oluşturuluyor…' : 'Siparişi Oluştur'}
+        {isSubmitting ? 'Ödemeye yönlendiriliyor…' : 'Siparişi Oluştur ve Öde'}
       </Button>
     </form>
   )

@@ -11,3 +11,29 @@
   color: var(--color-text);
   font-size: clamp(2rem, 4vw, 2.75rem);
 }
+
+.order-page__notice {
+  max-width: 60ch;
+  padding: var(--space-3) var(--space-4);
+  border-radius: var(--radius-sm);
+  color: var(--color-text);
+}
+
+.order-page__notice--success {
+  background: #dfe9d3;
+}
+
+.order-page__notice--error {
+  background: #f2d9d4;
+}
+
+.order-page__notice--info {
+  background: #dbe6ea;
+}
+
+.order-page__actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--space-3);
+}

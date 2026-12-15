@@ -9,4 +9,7 @@ export const placeOrder = (shippingAddress: ShippingAddress) =>
 
 export const fetchOrders = () => apiRequest<Order[]>(ORDERS_PATH)
 
+export const cancelOrder = (orderId: string) =>
+  apiRequest<Order>(`${ORDERS_PATH}/${orderId}/cancel`, { method: 'POST' })
+
 export const fetchOrder = (orderId: string) => apiRequest<Order>(`${ORDERS_PATH}/${orderId}`)

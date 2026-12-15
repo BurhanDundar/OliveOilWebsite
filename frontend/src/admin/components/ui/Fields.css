@@ -1,0 +1,58 @@
+.admin-field {
+  display: grid;
+  gap: var(--space-1);
+}
+
+.admin-field label {
+  font-size: 0.875rem;
+  font-weight: 500;
+}
+
+.admin-field select,
+.admin-field textarea {
+  padding: var(--space-2) var(--space-3);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+  background: #fff;
+  font-size: 1rem;
+}
+
+.admin-field select {
+  height: 46px;
+  padding-block: 0;
+}
+
+.admin-field textarea {
+  min-height: 96px;
+  resize: vertical;
+}
+
+.admin-field [aria-invalid='true'] {
+  border-color: var(--color-error);
+}
+
+.admin-field__hint,
+.admin-field__error {
+  font-size: 0.8125rem;
+}
+
+.admin-field__hint {
+  color: var(--color-muted);
+}
+
+.admin-field__error {
+  color: var(--color-error);
+}
+
+.admin-checkbox {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  font-size: 0.9375rem;
+}
+
+.admin-checkbox input {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--color-olive-deep);
+}

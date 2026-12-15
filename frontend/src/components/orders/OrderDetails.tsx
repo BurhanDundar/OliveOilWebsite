@@ -12,6 +12,11 @@ export const OrderDetails = ({ order }: { order: Order }) => {
       <p className="order-details__meta">
         Sipariş tarihi: {formatDate(order.createdAt)} · Durum: {orderStatusLabels[order.status]}
       </p>
+      {order.trackingNumber && (
+        <p className="order-details__tracking">
+          Kargo takip no: <strong>{order.trackingNumber}</strong>
+        </p>
+      )}
       <ul className="order-details__items">
         {order.items.map((item) => (
           <li key={item.productId}>

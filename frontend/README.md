@@ -1,32 +1,20 @@
-# React + TypeScript + Vite
+# Zeytinova Frontend
 
-This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.
+Vite · React 19 · TypeScript · React Router. Mağaza ve yönetim paneli aynı uygulamadadır.
 
-Currently, two official plugins are available:
-
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
-
-## React Compiler
-
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
-
-## Expanding the Oxlint configuration
-
-If you are developing a production application, we recommend enabling type-aware lint rules by installing `tsrs` and editing `.oxlintrc.json`:
-
-```json
-{
-  "$schema": "./node_modules/oxlint/configuration_schema.json",
-  "plugins": ["react", "typescript", "oxc"],
-  "options": {
-    "typeAware": true
-  },
-  "rules": {
-    "react/rules-of-hooks": "error",
-    "react/only-export-components": ["warn", { "allowConstantExport": true }]
-  }
-}
+```bash
+npm install
+npm run dev      # http://localhost:5173 (/api → backend, varsayılan http://localhost:8080)
+npm run lint     # oxlint
+npm test         # vitest
+npm run build    # tsc -b + üretim derlemesi
 ```
 
-See the [Oxlint rules documentation](https://oxc.rs/docs/guide/usage/linter/rules) for the full list of rules and categories.
+Ortam değişkenleri: `API_PROXY_TARGET` (dev sunucusunun `/api` yönlendirme hedefi), `VITE_API_BASE_URL` (API farklı alan adındaysa; aynı site rewrite'ı önerilir).
+
+## Yapı
+
+- `src/components`, `src/pages`, `src/state`, `src/api`, `src/utils` — mağaza. Stiller bileşenin yanındaki `.css` dosyalarında; TSX içinde stil yoktur.
+- `src/admin` — yönetim paneli (`/admin/*`). `App.tsx` içinde `lazy` yüklenir; mağaza ziyaretçileri bu kodu indirmez. Kendi `api`, `components`, `pages`, `hooks`, `utils` klasörleri vardır.
+  - Liste ekranlarının filtreleri URL'de tutulur (`useUrlFilters`), veri `useAdminResource` ile yüklenir.
+  - Rol denetimi (`AdminLayout`) yalnızca kullanıcı deneyimi içindir; asıl yetkilendirme backend'dedir.

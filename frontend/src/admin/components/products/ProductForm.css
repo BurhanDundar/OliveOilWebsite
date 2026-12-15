@@ -1,0 +1,18 @@
+.product-form__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: var(--space-3);
+}
+
+.admin-panel + .admin-panel {
+  margin-top: var(--space-4);
+}
+
+.product-form__error {
+  margin-top: var(--space-3);
+  color: var(--color-error);
+}
+
+.product-form__actions {
+  margin-top: var(--space-4);
+}

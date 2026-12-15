@@ -59,6 +59,12 @@ class RefreshTokenService {
         findByRawToken(rawToken).ifPresent(token -> repository.revokeFamily(token.getFamilyId(), clock.instant()));
     }
 
+    /** Kullanıcının tüm cihazlardaki oturumlarını kapatır (ör. hesap devre dışı bırakıldığında). */
+    @Transactional
+    void endAllSessions(UUID userId) {
+        repository.revokeAllForUser(userId, clock.instant());
+    }
+
     private String create(UUID userId, UUID familyId) {
         byte[] bytes = new byte[TOKEN_BYTES];
         secureRandom.nextBytes(bytes);

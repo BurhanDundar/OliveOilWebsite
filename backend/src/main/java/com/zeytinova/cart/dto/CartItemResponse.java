@@ -13,7 +13,11 @@ public record CartItemResponse(
         String imageAlt,
         BigDecimal unitPrice,
         int quantity,
-        BigDecimal lineTotal) {
+        BigDecimal lineTotal,
+        /** Şu an alınabilecek en fazla adet (stok); ürün satıştan kalktıysa 0. */
+        int availableQuantity,
+        /** Satışta mı ve seçilen adet stokta var mı? false ise sipariş verilemez. */
+        boolean available) {
 
     public static CartItemResponse from(CartLine line) {
         return new CartItemResponse(
@@ -21,10 +25,12 @@ public record CartItemResponse(
                 line.product().getSlug(),
                 line.product().getName(),
                 line.product().getVolume().value(),
-                line.product().getImagePath(),
-                line.product().getImageAlt(),
+                line.product().primaryImage().map(image -> image.getUrl()).orElse(""),
+                line.product().primaryImage().map(image -> image.getAltText()).orElse(""),
                 line.product().getPrice(),
                 line.quantity(),
-                line.lineTotal());
+                line.lineTotal(),
+                line.product().isActive() ? line.product().getStockQuantity() : 0,
+                line.product().isActive() && line.product().getStockQuantity() >= line.quantity());
     }
 }

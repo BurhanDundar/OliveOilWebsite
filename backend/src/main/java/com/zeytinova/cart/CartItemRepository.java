@@ -3,6 +3,7 @@ package com.zeytinova.cart;
 import jakarta.persistence.LockModeType;
 import java.time.Instant;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Lock;
@@ -13,6 +14,9 @@ import org.springframework.data.repository.query.Param;
 interface CartItemRepository extends JpaRepository<CartItem, UUID> {
 
     List<CartItem> findAllByUserIdOrderByAddedAtAsc(UUID userId);
+
+    @Query("select c.quantity from CartItem c where c.userId = :userId and c.productId = :productId")
+    Optional<Integer> findQuantity(@Param("userId") UUID userId, @Param("productId") UUID productId);
 
     /** Satırları kilitler: aynı sepetle eşzamanlı iki sipariş denemesinden yalnızca biri başarılı olur. */
     @Lock(LockModeType.PESSIMISTIC_WRITE)

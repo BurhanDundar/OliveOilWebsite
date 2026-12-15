@@ -1,0 +1,33 @@
+.admin-badge {
+  display: inline-block;
+  padding: 2px var(--space-2);
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.admin-badge--neutral {
+  background: #ece8dd;
+  color: var(--color-forest);
+}
+
+.admin-badge--success {
+  background: #dfe9d3;
+  color: #34531f;
+}
+
+.admin-badge--warning {
+  background: #f5e6c4;
+  color: #6b4a0c;
+}
+
+.admin-badge--danger {
+  background: #f2d9d4;
+  color: var(--color-error);
+}
+
+.admin-badge--info {
+  background: #dbe6ea;
+  color: #1f4a5a;
+}
