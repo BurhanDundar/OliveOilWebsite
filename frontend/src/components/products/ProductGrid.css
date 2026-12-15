@@ -1,0 +1,40 @@
+.product-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--space-5);
+}
+
+.product-grid > li {
+  display: flex;
+}
+
+.product-grid > li > * {
+  flex: 1;
+}
+
+@media (min-width: 540px) {
+  .product-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 900px) {
+  .product-grid {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  /* Ana sayfada 3 kolonda 4. kart gizlenir (3 veya 4 kart kuralı). */
+  .product-grid--wide > li:nth-child(4) {
+    display: none;
+  }
+}
+
+@media (min-width: 1100px) {
+  .product-grid--wide {
+    grid-template-columns: repeat(4, 1fr);
+  }
+
+  .product-grid--wide > li:nth-child(4) {
+    display: flex;
+  }
+}

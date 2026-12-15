@@ -1,0 +1,84 @@
+/* Mobil: yığılmış satır. Masaüstü: CartTable ile aynı kolon şablonu. */
+.cart-item {
+  display: grid;
+  grid-template-columns: auto 1fr auto;
+  gap: var(--space-3) var(--space-4);
+  align-items: center;
+  padding-block: var(--space-5);
+  border-bottom: 1px solid var(--color-border);
+}
+
+.cart-item__product {
+  display: flex;
+  align-items: center;
+  gap: var(--space-4);
+  grid-column: 1 / -1;
+}
+
+.cart-item__product img {
+  width: 56px;
+  height: 70px;
+  object-fit: cover;
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-sm);
+}
+
+.cart-item__name {
+  display: block;
+  font-size: 0.9375rem;
+  font-weight: 500;
+}
+
+.cart-item__volume {
+  display: block;
+  font-size: 0.8125rem;
+  color: var(--color-muted);
+}
+
+.cart-item__cell {
+  margin: 0;
+}
+
+.cart-item__price {
+  display: none;
+}
+
+.cart-item__total {
+  font-weight: 500;
+  text-align: right;
+}
+
+.cart-item__remove {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  background: none;
+  border: 0;
+  color: var(--color-muted);
+  transition: color var(--transition);
+}
+
+.cart-item__remove:hover {
+  color: var(--color-error);
+}
+
+@media (min-width: 700px) {
+  .cart-item {
+    grid-template-columns: var(--cart-columns);
+  }
+
+  .cart-item__product {
+    grid-column: auto;
+  }
+
+  .cart-item__price {
+    display: block;
+  }
+
+  .cart-item__total {
+    text-align: left;
+  }
+}

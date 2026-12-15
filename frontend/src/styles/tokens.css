@@ -1,0 +1,34 @@
+:root {
+  /* Colors */
+  --color-ivory: #f5f1e8;
+  --color-olive: #777b50;
+  --color-olive-deep: #5e623d; /* accessible button background (white text ≥ 6:1) */
+  --color-forest: #353d2c;
+  --color-sand: #c6ad83;
+  --color-text: #292a24;
+  --color-muted: #77766e;
+  --color-border: #e4ded2;
+  --color-surface: #fbf9f4;
+  --color-error: #9b3b2f;
+
+  /* Typography */
+  --font-serif: 'Cormorant Garamond Variable', 'Playfair Display', Georgia, serif;
+  --font-sans: 'DM Sans Variable', Inter, system-ui, -apple-system, sans-serif;
+
+  /* Spacing scale */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 3rem;
+  --space-8: 5rem;
+
+  /* Shape & layout */
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --container-width: 1200px;
+  --header-height: 64px;
+  --transition: 180ms ease;
+}

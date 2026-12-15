@@ -1,0 +1,31 @@
+.product-tabs__list {
+  display: flex;
+  gap: var(--space-5);
+  overflow-x: auto;
+  border-bottom: 1px solid var(--color-border);
+}
+
+.product-tabs__tab {
+  flex-shrink: 0;
+  padding: var(--space-3) 0;
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  font-size: 0.9375rem;
+  color: var(--color-muted);
+  transition: color var(--transition);
+}
+
+.product-tabs__tab:hover,
+.product-tabs__tab[aria-selected='true'] {
+  color: var(--color-forest);
+}
+
+.product-tabs__tab[aria-selected='true'] {
+  border-bottom-color: var(--color-olive-deep);
+}
+
+.product-tabs__panel {
+  max-width: 70ch;
+  padding-block: var(--space-5);
+}

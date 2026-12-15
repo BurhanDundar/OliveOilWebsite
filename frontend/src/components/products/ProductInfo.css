@@ -1,0 +1,48 @@
+.product-info {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-4);
+  align-self: center;
+}
+
+.product-info__name {
+  font-size: clamp(2rem, 4vw, 2.75rem);
+}
+
+.product-info__volume {
+  color: var(--color-muted);
+}
+
+.product-info__price {
+  font-size: 1.5rem;
+  font-weight: 500;
+  color: var(--color-forest);
+}
+
+.product-info__description {
+  max-width: 48ch;
+  font-size: 0.9375rem;
+}
+
+.product-info__highlights {
+  display: grid;
+  gap: var(--space-2);
+  font-size: 0.9375rem;
+}
+
+.product-info__highlights li {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+}
+
+.product-info__highlights svg {
+  color: var(--color-olive-deep);
+}
+
+.product-info__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-top: var(--space-3);
+}
